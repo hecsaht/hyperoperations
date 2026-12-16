@@ -1,0 +1,29 @@
+# Secretos y configuración sensible
+.env
+.env.*
+!.env.example
+
+# Dependencias (se regeneran con composer/npm)
+/vendor/
+/node_modules/
+
+# Logs y caché de Laravel
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+*.log
+
+# Archivos de sistema/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Claves y certificados (por si acaso)
+*.pem
+*.key
+*.crt
+id_rsa*
+credentials.json
+secrets.json

@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::dropIfExists('salary_employee_concepts');
+    }
+
+    public function down()
+    {
+        // No se puede recrear fácilmente
+        Schema::create('salary_employee_concepts', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedInteger('staff_id');
+            $table->foreignId('salary_concept_id')->constrained()->onDelete('cascade');
+            $table->decimal('amount', 15, 2)->default(0);
+            $table->boolean('is_percentage')->default(false);
+            $table->timestamps();
+
+            $table->foreign('staff_id')->references('id')->on('staff')->onDelete('cascade');
+            $table->unique(['staff_id', 'salary_concept_id']);
+        });
+    }
+};
