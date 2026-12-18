@@ -1,56 +1,72 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-            <div class="p-6 text-gray-900">
-                <h1 class="text-2xl font-bold mb-6">Crear Usuario</h1>
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <h1 class="text-2xl font-semibold text-gray-900 mb-4">Crear Usuario</h1>
 
-                <form method="POST" action="{{ route('users.store') }}">
-                    @csrf
+    <form action="{{ route('users.store') }}" method="POST" class="bg-white shadow sm:rounded-lg p-6 space-y-6">
+        @csrf
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700">Nombre</label>
-                            <input type="text" name="name" id="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500" value="{{ old('name') }}" required>
-                            @error('name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                            <input type="email" name="email" id="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500" value="{{ old('email') }}" required>
-                            @error('email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                        </div>
-                        <div>
-                            <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
-                            <input type="password" name="password" id="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500" required>
-                            @error('password') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                        </div>
-                        <div>
-                            <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirmar Contraseña</label>
-                            <input type="password" name="password_confirmation" id="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500" required>
-                        </div>
-                        <div class="col-span-1 md:col-span-2">
-                            <label for="roles" class="block text-sm font-medium text-gray-700">Roles</label>
-                            <select name="roles[]" id="roles" multiple class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500">
-                                @foreach($roles as $role)
-                                    <option value="{{ $role->id }}" {{ in_array($role->id, old('roles', [])) ? 'selected' : '' }}>
-                                        {{ $role->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            <span class="text-xs text-gray-500">Mantén Ctrl (Cmd) para seleccionar múltiples</span>
-                            @error('roles') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-end mt-6 space-x-4">
-                        <a href="{{ route('users.index') }}" class="text-gray-600 hover:text-gray-900">Cancelar</a>
-                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Guardar</button>
-                    </div>
-                </form>
-            </div>
+        <div>
+            <label for="name" class="block text-sm font-medium text-gray-700">Nombre</label>
+            <input type="text" name="name" id="name" value="{{ old('name') }}" required
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+            @error('name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
-    </div>
+
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+            <input type="email" name="email" id="email" value="{{ old('email') }}" required
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+            @error('email') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+            <input type="password" name="password" id="password" required
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+            @error('password') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
+            <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirmar Contraseña</label>
+            <input type="password" name="password_confirmation" id="password_confirmation" required
+                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+        </div>
+
+        <div>
+            <label for="staff_id" class="block text-sm font-medium text-gray-700">Vincular a Staff (opcional)</label>
+            <select name="staff_id" id="staff_id"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <option value="">Sin vínculo</option>
+                @foreach($staff as $staffMember)
+                    <option value="{{ $staffMember->id }}" {{ old('staff_id') == $staffMember->id ? 'selected' : '' }}>
+                        {{ $staffMember->username }} - {{ $staffMember->full_name }}
+                    </option>
+                @endforeach
+            </select>
+            @error('staff_id') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+            <p class="mt-1 text-xs text-gray-500">Cada miembro del staff solo puede estar vinculado a un usuario.</p>
+        </div>
+
+        <div>
+            <label for="roles" class="block text-sm font-medium text-gray-700">Roles</label>
+            <select name="roles[]" id="roles" multiple
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                @foreach($roles as $role)
+                    <option value="{{ $role->id }}" {{ in_array($role->id, old('roles', [])) ? 'selected' : '' }}>
+                        {{ $role->name }}
+                    </option>
+                @endforeach
+            </select>
+            <p class="mt-1 text-xs text-gray-500">Mantén Ctrl (Cmd) para seleccionar múltiples.</p>
+            @error('roles') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+        </div>
+
+        <div class="flex justify-end space-x-2">
+            <a href="{{ route('users.index') }}" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md">Cancelar</a>
+            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md">Guardar</button>
+        </div>
+    </form>
 </div>
 @endsection
